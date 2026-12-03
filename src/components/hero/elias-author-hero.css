@@ -1,0 +1,1033 @@
+/**
+ * Elias author hero. The original component injected this as a <style> string together with its theme utilities;
+ * the theme tokens (ea-page, ea-accent, ea-ink, ea-muted, ea-paper, the three fonts) now live in globals.css.
+ *
+ * Layout dials set by the component on .ea-hero:
+ *   --ea-fs1 / --ea-fs2      name line font sizes, in 1280-grid units
+ *   --ea-gap                 space between the two lines' capitals, in grid units
+ *   --ea-mfs1 / --ea-mfs2    name line font sizes below the wide composition, in % of the width
+ *   --ea-portrait-ratio      the portrait's width / height
+ *   --ea-pmax                the portrait's tallest height on the wide composition, in grid units
+ */
+
+/**
+ * The navbar and the composition share one centred container with a 16, 24 then 40px gutter; the hero is the
+ * size container they measure it from. On the wide composition the container fills the hero's width up to 1440px
+ * (--ea-w) and the design scales with it; past that nothing grows and the extra space goes to the sides.
+ */
+.ea-hero {
+  --ea-gutter: 16px;
+  --ea-nav-h: 84px;
+  --ea-w: min(100cqw - 2 * var(--ea-gutter), 1440px);
+  container-type: inline-size;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+@media (min-width: 640px) {
+  .ea-hero {
+    --ea-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ea-hero {
+    --ea-gutter: 40px;
+  }
+}
+
+.ea-wrap {
+  width: var(--ea-w);
+  margin-inline: auto;
+}
+
+/**
+ * Navbar below 640px: the wordmark centred on the first row with the call-to-action at its right end, and any
+ * links spread across a second row. From 640px it becomes a single row.
+ */
+.ea-nav {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  align-items: center;
+  row-gap: 6px;
+  padding-block: 14px 6px;
+}
+
+.ea-nav-logo {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.ea-nav-cta {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+.ea-nav-left,
+.ea-nav-right {
+  display: contents;
+  white-space: nowrap;
+}
+
+.ea-nav-left > li,
+.ea-nav-right > li {
+  grid-row: 2;
+}
+
+/**
+ * Below 1024px (phones and tablets) the call-to-action is its arrow disc alone; its label stays for screen
+ * readers. On a desktop it shows the label beside the disc.
+ */
+@media (max-width: 1023px) {
+  .ea-nav-cta .ea-cta {
+    gap: 0;
+    padding: 4px;
+  }
+
+  .ea-nav-cta .ea-cta-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The note at the navbar's left edge: shown from 1280px, where it balances the call-to-action */
+.ea-nav-status {
+  display: none;
+}
+
+/* Rolling labels: the visible copy slides up and out as its twin slides up into place */
+.ea-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.ea-roll > span {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ea-roll > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+
+@media (hover: hover) {
+  .ea-nav-link:hover .ea-roll > span:first-child {
+    transform: translateY(-100%);
+  }
+
+  .ea-nav-link:hover .ea-roll > span + span {
+    transform: translateY(0);
+  }
+}
+
+/* Menu type: medium capitals with open tracking; the current page is marked with a small accent dot */
+.ea-nav-link {
+  font-size: clamp(12px, 3.4vw, 13px);
+  letter-spacing: 0.06em;
+}
+
+.ea-nav-link[aria-current='page']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ea-nav-logo {
+  font-size: 28px;
+}
+
+/**
+ * From 640px the navbar is one row: the wordmark in the exact centre and the links mirroring each other around it
+ * with one equal gap (--ea-nav-gap); the call-to-action ends on the right edge.
+ */
+@media (min-width: 640px) {
+  .ea-nav {
+    --ea-nav-u: calc(100cqw / 1280);
+    --ea-nav-gap: clamp(16px, 2.6vw, 28px);
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: 'left logo right';
+    justify-content: normal;
+    height: var(--ea-nav-h);
+    padding-block: 0;
+  }
+
+  .ea-nav-logo {
+    grid-area: logo;
+  }
+
+  .ea-nav-left,
+  .ea-nav-right {
+    display: flex;
+  }
+
+  .ea-nav-left {
+    grid-area: left;
+    justify-self: end;
+    gap: var(--ea-nav-gap);
+    margin-right: var(--ea-nav-gap);
+  }
+
+  .ea-nav-right {
+    grid-area: right;
+    justify-self: start;
+    gap: var(--ea-nav-gap);
+    margin-left: var(--ea-nav-gap);
+  }
+
+  .ea-nav-cta {
+    grid-area: right;
+  }
+
+  .ea-nav-link {
+    font-size: clamp(13px, 14 * var(--ea-nav-u), 15px);
+  }
+
+  .ea-nav-logo {
+    font-size: clamp(26px, 29 * var(--ea-nav-u), 32px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ea-nav {
+    --ea-nav-gap: clamp(36px, 64 * var(--ea-nav-u), 80px);
+  }
+}
+
+/* The navbar's status note needs the room a wider screen gives, so it appears from 1280px */
+@media (min-width: 1280px) {
+  .ea-nav-status {
+    grid-area: left;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-ea-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* A live dot: a soft ring breathes out from it, slowly, so it reads as present without pulling focus */
+  .ea-nav-status-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    margin-right: 2px;
+    border-radius: 50%;
+    background: var(--color-ea-accent);
+  }
+
+  .ea-nav-status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-ea-accent);
+    animation: ea-breathe 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+}
+
+/**
+ * The ink button: an outlined pill with an accent arrow disc at its end. On hover or keyboard focus a circle of
+ * ink grows out of the disc until it fills the pill, the label turns to the page colour, and the arrow leaves its
+ * disc as a fresh one arrives from the other side.
+ */
+.ea-cta {
+  --ea-cta-mark: 34px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  padding-inline: 20px 5px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--ea-line-rgb) / 0.4);
+  border-radius: 999px;
+  color: var(--color-ea-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The ink starts as a dot at the disc's centre; scaled up 14 times it covers any of these pills */
+.ea-cta::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: calc(5px + var(--ea-cta-mark) / 2);
+  width: var(--ea-cta-mark);
+  height: var(--ea-cta-mark);
+  margin: calc(var(--ea-cta-mark) / -2) calc(var(--ea-cta-mark) / -2) 0 0;
+  border-radius: 50%;
+  background: var(--color-ea-ink);
+  transform: scale(0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ea-cta-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ea-cta-mark);
+  height: var(--ea-cta-mark);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-ea-accent);
+  color: var(--color-ea-on-accent);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ea-cta-arrow {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ea-cta-arrow-in {
+  transform: translateX(-160%);
+}
+
+.ea-cta-diagonal .ea-cta-arrow-in {
+  transform: translate(-160%, 160%);
+}
+
+.ea-cta:disabled {
+  opacity: 0.4;
+}
+
+@media (hover: hover) {
+  .ea-cta:not(:disabled):hover {
+    border-color: var(--color-ea-ink);
+    color: var(--color-ea-page);
+  }
+
+  .ea-cta:not(:disabled):hover::before {
+    transform: scale(14);
+  }
+
+  .ea-cta:not(:disabled):hover .ea-cta-mark {
+    transform: scale(1.06);
+  }
+
+  .ea-cta:not(:disabled):hover .ea-cta-arrow-out {
+    transform: translateX(160%);
+  }
+
+  .ea-cta-diagonal:not(:disabled):hover .ea-cta-arrow-out {
+    transform: translate(160%, -160%);
+  }
+
+  .ea-cta:not(:disabled):hover .ea-cta-arrow-in {
+    transform: translate(0, 0);
+  }
+}
+
+.ea-cta:focus-visible {
+  border-color: var(--color-ea-ink);
+  color: var(--color-ea-page);
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+}
+
+.ea-cta:focus-visible::before {
+  transform: scale(14);
+}
+
+/* Visible keyboard focus for the hero's other links and the book card */
+.ea-hero a:not(.ea-cta):focus-visible,
+.ea-book-frame:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/**
+ * Phones and tablets: the name and portrait form one framed figure, the portrait standing on a sheet of paper;
+ * the introduction, the book and the links follow it
+ */
+.ea-stage {
+  padding-block: 12px 40px;
+}
+
+.ea-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'figure'
+    'intro'
+    'book';
+  row-gap: 40px;
+}
+
+.ea-figure {
+  grid-area: figure;
+  position: relative;
+  container-type: inline-size;
+}
+
+/* The name and portrait layers only matter on the wide composition; on smaller screens they leave no box */
+.ea-layer {
+  display: contents;
+}
+
+/* The ink spotlight's twins: the name as outlined type, the portrait through the ink duotone filter */
+.ea-ink-first,
+.ea-ink-last {
+  color: var(--color-ea-accent);
+  filter: url(#ea-ink-outline);
+}
+
+.ea-ink-last {
+  color: var(--color-ea-ink);
+}
+
+.ea-ink-portrait {
+  filter: url(#ea-ink-duotone);
+}
+
+.ea-name {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.8;
+}
+
+/* Set on each line, not the heading, so the em resolves against the giant size rather than 16px */
+.ea-name-first,
+.ea-name-last {
+  letter-spacing: 0.02em;
+}
+
+/**
+ * Each letter of the name is revealed inside a mask that hugs the capitals (overshoot included) rather than the
+ * line box, so a letter in motion only ever shows within its own line and never crosses the other one
+ */
+.ea-name {
+  --ea-mask-top: 0.015em;
+  --ea-mask-bottom: 0.015em;
+}
+
+.ea-letter-mask {
+  clip-path: inset(var(--ea-mask-top) -0.25em var(--ea-mask-bottom) -0.25em);
+}
+
+/**
+ * Inter's capitals start 0.039em inside their box and the last line's box ends 0.05em past its last stroke (its
+ * trailing letter-spacing included), so the margins put the ink itself on the container edges
+ */
+.ea-name-first {
+  font-size: calc(var(--ea-mfs1) * 1cqw);
+  margin-left: -0.039em;
+}
+
+.ea-name-last {
+  align-self: flex-end;
+  font-size: calc(var(--ea-mfs2) * 1cqw);
+  margin-right: -0.05em;
+}
+
+/* The paper the portrait stands on, where the composition's desk sits on a wide screen */
+.ea-figure::after {
+  content: '';
+  display: block;
+  width: 64cqw;
+  height: 60cqw;
+  margin: 3cqw 0 0 auto;
+  border-radius: 10px 10px 0 0;
+  background: var(--color-ea-paper);
+}
+
+/* Stands on the paper at the bottom right of the figure, its head over the last line; never wider than the figure */
+.ea-portrait {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  right: 4cqw;
+  height: min(calc(100% - 9cqw), 76cqw / var(--ea-portrait-ratio));
+  width: auto;
+  max-width: none;
+}
+
+.ea-intro {
+  grid-area: intro;
+}
+
+.ea-intro-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 14px;
+}
+
+.ea-intro-headline {
+  font-size: 24px;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+.ea-intro-rule {
+  width: 52px;
+  height: 2px;
+  margin-bottom: 22px;
+}
+
+.ea-intro-description {
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.ea-book {
+  grid-area: book;
+}
+
+.ea-book-frame {
+  position: relative;
+  aspect-ratio: 324 / 207;
+  border-radius: 10px;
+  /* A warm cream card with a hairline edge, so the book and its card read as one object */
+  background: var(--color-ea-paper);
+  box-shadow: inset 0 0 0 1px rgb(var(--ea-line-rgb) / 0.06);
+  container-type: size;
+}
+
+.ea-book-caption {
+  margin-top: 12px;
+}
+
+/* The calls to action under the description: a wrapping row with room around each button */
+.ea-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-top: 32px;
+}
+
+@media (min-width: 640px) {
+  .ea-canvas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'figure figure'
+      'intro book';
+    column-gap: 32px;
+  }
+
+  .ea-figure::after {
+    height: 48cqw;
+  }
+
+  .ea-portrait {
+    right: 8cqw;
+    height: min(calc(100% - 9cqw), 58cqw / var(--ea-portrait-ratio));
+  }
+}
+
+/**
+ * Landscape screens from 1024px: the design's composition, measured on a 1280px grid in units of --ea-u, so it
+ * scales with the container (1.0625px at 1440, never more). The canvas fills the hero below the navbar.
+ */
+@media (min-width: 1200px) and (min-aspect-ratio: 5/4) {
+  .ea-hero {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  /**
+   * Never shorter than the name, the introduction and the links need at their smallest scale, so nothing can
+   * collide; only a very short window scrolls
+   */
+  .ea-stage {
+    position: relative;
+    /* --ea-extra (set by the component) grows the stage when the introduction needs more height than the screen */
+    min-height: max(
+      calc(var(--ea-w) * 621 / 1600 + 40px),
+      calc(100svh - var(--ea-nav-h) + var(--ea-extra, 0px))
+    );
+    padding: 0;
+  }
+
+  /**
+   * --ea-slack is the height beyond the composition's minimum. A small share opens above the name and the rest
+   * lengthens the portrait, which runs to the bottom edge. The portrait stops at --ea-pmax
+   * units; past that the name moves down so the head stays near the top of the first line, or of the second line
+   * when --ea-head-drop is 1 (a short head-and-shoulders portrait).
+   *
+   * --ea-u follows the width, but on a wide, short window it follows the height instead, so the design still fits
+   * one screen while staying anchored to both edges; it never drops below 80% of the width's unit
+   */
+  .ea-canvas {
+    --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 621), 100cqw / 1600);
+    --ea-slack: max(0px, 100cqh - 685 * var(--ea-u));
+    --ea-head: calc(55 * var(--ea-u));
+    --ea-portrait-max: max(var(--ea-pmax) * var(--ea-u), var(--ea-pmax) * 0.867px);
+    /* The portrait keeps its place against the last line (which is set from the right edge), so it overlaps it */
+    --ea-portrait-left: max(100cqw - 900 * var(--ea-u), 340px);
+    /* The introduction and links sit inset from the first line's edge, clear of the header */
+    --ea-intro-left: calc(32 * var(--ea-u));
+    --ea-top: max(
+      10 * var(--ea-u) + var(--ea-slack) * 0.15,
+      100cqh - var(--ea-portrait-max) - var(--ea-head) - var(--ea-head-drop) * (var(--ea-fs1) * 0.728 + var(--ea-gap)) *
+        var(--ea-u)
+    );
+    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
+    /* The name's two lines: the first line's cap top, then the second's, then the second's baseline */
+    --ea-last-top: calc(var(--ea-top) + (var(--ea-fs1) * 0.728 + var(--ea-gap)) * var(--ea-u));
+    --ea-last-base: calc(var(--ea-last-top) + var(--ea-fs2) * 0.728 * var(--ea-u));
+    position: absolute;
+    inset: 0;
+    display: block;
+    container-type: size;
+  }
+
+  .ea-figure {
+    display: contents;
+  }
+
+  /**
+   * Each layer covers the composition exactly, so the twins inside it land on the same pixels as the originals.
+   * The originals are masked to everything outside the spotlight and the twins to the inside. The twins reach 1px
+   * past the originals' soft edge, so no seam of page shows between them; at a radius of 0 the originals show whole
+   * and the twins not at all.
+   */
+  .ea-layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .ea-layer-name {
+    z-index: 0;
+  }
+
+  .ea-layer-portrait {
+    z-index: 2;
+  }
+
+  .ea-layer-base {
+    --ea-spot: radial-gradient(
+      circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px),
+      transparent calc(var(--ea-spot-r, 0px) - 1px),
+      #000 calc(var(--ea-spot-r, 0px) + 1px)
+    );
+    mask-image: var(--ea-spot);
+    -webkit-mask-image: var(--ea-spot);
+  }
+
+  .ea-layer-ink {
+    --ea-spot: radial-gradient(
+      circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px),
+      #000 calc(var(--ea-spot-r, 0px) + 1px),
+      transparent calc(var(--ea-spot-r, 0px) + 2px)
+    );
+    mask-image: var(--ea-spot);
+    -webkit-mask-image: var(--ea-spot);
+  }
+
+  /* At a line height of 1 the capitals sit 0.124em below the box top and end 0.124em above its bottom */
+  .ea-name {
+    --ea-mask-top: 0.115em;
+    --ea-mask-bottom: 0.115em;
+    position: static;
+    display: block;
+    line-height: 1;
+  }
+
+  /* Placed by their cap tops (0.136em is the gap Inter leaves above a capital at a line height of 1) */
+  .ea-name-first,
+  .ea-name-last {
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .ea-name-first {
+    top: calc(var(--ea-top) - 0.136em);
+    left: -0.039em;
+    margin: 0;
+    font-size: calc(var(--ea-fs1) * var(--ea-u));
+  }
+
+  .ea-name-last {
+    top: calc(var(--ea-last-top) - 0.136em);
+    right: -0.05em;
+    margin: 0;
+    font-size: calc(var(--ea-fs2) * var(--ea-u));
+  }
+
+  .ea-figure::after {
+    display: none;
+  }
+
+  /* Stands on the bottom edge, in front of the last line, with its head near that line's top */
+  .ea-portrait {
+    z-index: 2;
+    top: calc(100% - var(--ea-portrait-h));
+    bottom: auto;
+    right: auto;
+    left: var(--ea-portrait-left);
+    height: var(--ea-portrait-h);
+  }
+
+  .ea-intro {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--ea-last-top) + 24 * var(--ea-u));
+    left: var(--ea-intro-left);
+    /* Runs right up to the portrait (less a gap), so the heading and description have room to breathe */
+    width: calc(var(--ea-portrait-left) - var(--ea-intro-left) - 40 * var(--ea-u));
+  }
+
+  /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
+  .ea-intro-roles {
+    gap: 0.4em 0.55em;
+    font-size: max(10px, 11 * var(--ea-u));
+    letter-spacing: 0.15em;
+    margin-bottom: calc(18 * var(--ea-u));
+  }
+
+  .ea-intro-headline {
+    font-size: max(19px, 26 * var(--ea-u));
+    line-height: 1.12;
+    margin-bottom: calc(20 * var(--ea-u));
+  }
+
+  .ea-intro-rule {
+    width: calc(52 * var(--ea-u));
+    margin-bottom: calc(20 * var(--ea-u));
+  }
+
+  .ea-intro-description {
+    max-width: calc(360 * var(--ea-u));
+    font-size: max(14px, 15.5 * var(--ea-u));
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .ea-intro-actions {
+    margin-top: max(28px, 32 * var(--ea-u));
+    gap: 10px 12px;
+  }
+
+  /* Its card spans the first line's capitals (less the caption) and its caption ends just above the second line */
+  .ea-book {
+    position: absolute;
+    z-index: 1;
+    top: var(--ea-top);
+    right: 0;
+    width: calc(344 * var(--ea-u));
+  }
+
+  .ea-book-frame {
+    height: calc((var(--ea-fs1) * 0.728 + var(--ea-gap) - 42) * var(--ea-u));
+    aspect-ratio: auto;
+    border-radius: calc(12 * var(--ea-u));
+  }
+
+  .ea-book-caption {
+    gap: calc(10 * var(--ea-u));
+    margin-top: calc(8 * var(--ea-u));
+  }
+
+  .ea-book-label {
+    font-size: max(12px, 14 * var(--ea-u));
+  }
+
+  .ea-book-topics {
+    font-size: max(11px, 12.5 * var(--ea-u));
+  }
+}
+
+/**
+ * The book's arrow is the call-to-action disc at a smaller size, shrinking with the composition on a smaller
+ * desktop so the caption always clears the second line (--ea-u exists only there; elsewhere it stays 28px)
+ */
+.ea-book-arrow .ea-cta-mark {
+  --ea-cta-mark: clamp(22px, 28 * var(--ea-u, 1px), 28px);
+}
+
+@media (hover: hover) {
+  .ea-book:hover .ea-book-arrow .ea-cta-arrow-out {
+    transform: translate(160%, -160%);
+  }
+
+  .ea-book:hover .ea-book-arrow .ea-cta-arrow-in {
+    transform: translate(0, 0);
+  }
+}
+
+/* The splash's name fills most of the width but never grows past its 1440 size, and keeps clear of the edges */
+.ea-splash-name {
+  width: min(88vw, 130svh);
+  max-height: 70%;
+  height: auto;
+  overflow: visible;
+}
+
+/* With reduced motion the splash never shows, even for the moment before the script decides to skip it */
+@media (prefers-reduced-motion: reduce) {
+  .ea-splash {
+    display: none;
+  }
+}
+
+/* The custom cursor stands in for the system one everywhere in the hero, links and the splash included */
+.ea-has-cursor,
+.ea-has-cursor * {
+  cursor: none;
+}
+
+/**
+ * The code-built hardcover, sized from its frame (cqh) so it keeps its proportion at every width. It is a box:
+ * back, page edges, spine, the first page, and a cover hinged on its left edge so it can swing open.
+ *
+ * Each slot holds one book while it slides in or out, so the book's own turning and opening stay independent of the
+ * swap. Each fills the card, so the leaving and arriving books share the same place as they pass.
+ */
+.ea-book-slot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+/* Left-aligned like a printed page, rather than centred like the button the book sits in */
+.ea-book-stage {
+  position: absolute;
+  inset: 0;
+  text-align: left;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+
+.ea-book-shadow {
+  position: absolute;
+  bottom: 10cqh;
+  width: 46cqh;
+  height: 7cqh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--ea-shadow-rgb) / 0.3), transparent);
+  filter: blur(4px);
+}
+
+.ea-book-3d {
+  --ea-book-depth: 9cqh;
+  position: relative;
+  display: block;
+  height: 76cqh;
+  aspect-ratio: 0.72;
+  transform-style: preserve-3d;
+}
+
+.ea-book-3d > span {
+  position: absolute;
+}
+
+.ea-book-back {
+  display: block;
+  inset: 0;
+  border-radius: 2px 5px 5px 2px;
+  background: color-mix(in srgb, var(--ea-cover, #1f1a17) 78%, black);
+  transform: translateZ(calc(var(--ea-book-depth) / -2));
+}
+
+/* The page block's fore-edge, finely ruled like stacked leaves */
+.ea-book-edge {
+  display: block;
+  top: 2%;
+  right: 0;
+  width: var(--ea-book-depth);
+  height: 96%;
+  background: repeating-linear-gradient(to right, #f8f3ec 0 1.5px, #e3d9cc 1.5px 2.5px);
+  transform: translateX(50%) rotateY(90deg);
+}
+
+.ea-book-spine {
+  top: 0;
+  left: 0;
+  width: var(--ea-book-depth);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ea-spine, var(--color-ea-accent));
+  transform: translateX(-50%) rotateY(-90deg);
+}
+
+.ea-book-spine > span {
+  color: var(--ea-cover-type, var(--color-ea-ink));
+  font-size: 3.4cqh;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(90deg);
+}
+
+.ea-book-page {
+  inset: 2% 3% 2% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5cqh;
+  padding: 0 10% 0 14%;
+  background: linear-gradient(to right, rgb(31 26 23 / 0.1), transparent 14%), #fffdfa;
+  transform: translateZ(calc(var(--ea-book-depth) / 2 - 2px));
+}
+
+.ea-book-page-chapter {
+  color: var(--color-ea-accent);
+  font-size: 3cqh;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ea-book-page-text {
+  color: #2b2420;
+  font-size: 3.8cqh;
+  line-height: 1.5;
+}
+
+.ea-book-folio {
+  position: absolute;
+  bottom: 6%;
+  left: 0;
+  right: 0;
+  color: var(--color-ea-muted);
+  font-size: 3cqh;
+  text-align: center;
+}
+
+/* Motion writes the cover's whole transform as it swings, so the front-face depth lives on this wrapper */
+.ea-book-hinge {
+  inset: 0;
+  transform: translateZ(calc(var(--ea-book-depth) / 2));
+  transform-style: preserve-3d;
+}
+
+.ea-book-cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+/* The cover's two faces: the front, and the inside that faces the reader once the cover has swung over */
+.ea-book-cover-front,
+.ea-book-cover-inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+}
+
+.ea-book-cover-front {
+  justify-content: space-between;
+  padding: 11% 10% 9%;
+  border-radius: 2px 5px 5px 2px;
+  overflow: hidden;
+  background: var(--ea-cover, var(--color-ea-ink));
+  color: var(--ea-cover-type, var(--color-ea-page));
+  box-shadow: inset 3px 0 0 rgb(255 255 255 / 0.25);
+}
+
+.ea-book-cover-inside {
+  justify-content: center;
+  gap: 2.5cqh;
+  padding: 0 10%;
+  border-radius: 5px 2px 2px 5px;
+  background: linear-gradient(to left, rgb(31 26 23 / 0.1), transparent 14%), #fffdfa;
+  transform: rotateY(180deg);
+}
+
+/* One word per page, never broken: sized so the longest (DELIVERED) fits the page width */
+.ea-book-inside-title {
+  color: var(--color-ea-ink);
+  font-size: 7.4cqh;
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ea-book-title {
+  font-size: 9.6cqh;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ea-book-byline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 2.8cqh;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* The cover's pastel illustration fills the board behind the title and byline */
+.ea-book-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ea-book-title,
+.ea-book-byline {
+  position: relative;
+}
+
+@keyframes ea-breathe {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-nav-status-dot::after {
+    animation: none;
+  }
+}

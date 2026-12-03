@@ -1,0 +1,35 @@
+/**
+ * Featured Projects: scroll-controlled stacking cards. Every card is sticky inside the one list, so each pins in
+ * turn and the next, later in the page, scrolls up over it. FeaturedProjects.tsx sets each card's --fp-top; the
+ * fallback here (before the script measures) pins them 14px apart from 24px.
+ */
+
+.fp-stack {
+  display: grid;
+  /*
+   * Every card as tall as the tallest, so a covered card never shows below the one over it; then an empty last
+   * row, so the last card also holds still for one gap before the stack scrolls away. (Padding would not do: a
+   * sticky card only moves within its list's content area.)
+   */
+  grid-template-rows: repeat(var(--fp-count), 1fr) 0;
+  /* Scroll distance between one card pinning and the next arriving, so each holds still to be read */
+  gap: 12svh;
+}
+
+/* Too short a screen for a whole card: no pinning, so no card is ever partly hidden while active */
+.fp-stack[data-pinned='false'] .fp-card {
+  position: relative;
+  top: auto;
+}
+
+.fp-stack::after {
+  content: '';
+}
+
+.fp-card {
+  position: sticky;
+  top: var(--fp-top, calc(24px + var(--fp-index) * 14px));
+  border-radius: 1rem;
+  /* A soft shadow above the card, so it reads as sliding over the one it covers */
+  box-shadow: 0 -18px 40px -28px rgb(var(--ea-shadow-rgb) / 0.35);
+}

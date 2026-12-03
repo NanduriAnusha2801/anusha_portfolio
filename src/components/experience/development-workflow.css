@@ -1,0 +1,27 @@
+/**
+ * Development Workflow: the connecting paths drawn as round dots that travel along them (a dash pattern of
+ * near-zero dashes with round caps, its offset sliding by one period at a time so the loop is seamless). Still
+ * under reduced motion.
+ */
+
+.wf-dots {
+  fill: none;
+  stroke: var(--color-ea-accent);
+  stroke-opacity: 0.7;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 12;
+  animation: wf-travel 1.6s linear infinite;
+}
+
+@keyframes wf-travel {
+  to {
+    stroke-dashoffset: -12.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-dots {
+    animation: none;
+  }
+}

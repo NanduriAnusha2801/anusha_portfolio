@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/**
+ * Design tokens: a white light theme with a muted coral/terracotta accent. The ea-* tokens are the Elias hero's;
+ * @theme static keeps them as CSS variables even where only plain CSS reads them. Ink and muted are warm neutrals
+ * so no purple cast sits next to the coral; paper is the warm cream behind the book.
+ */
+@theme static {
+  --color-ea-page: #fdfcfa;
+  --color-ea-accent: #e8755a;
+  --color-ea-accent-soft: #f2a590;
+  --color-ea-ink: #1f1a17;
+  --color-ea-muted: #6e6762;
+  --color-ea-paper: #f5efe6;
+  /* A cream surface under the pointer (cards that rest on cream) */
+  --color-ea-paper-hover: #f1e8dc;
+  /* Text and icons on a coral fill: white in both themes */
+  --color-ea-on-accent: #fdfcfa;
+
+  --font-ea-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-ea-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-ea-mono: var(--font-plex-mono), ui-monospace, "Courier New", monospace;
+
+  /* The desktop side navigation's column, which the page content clears */
+  --spacing-side-nav: 128px;
+}
+
+/**
+ * System theme. The site follows the visitor's operating-system setting through prefers-color-scheme alone, so it is
+ * right on the first paint (no script, no flash) and switches the moment the setting changes. Dark mode redefines
+ * the same tokens: near-black page, a dark warm surface where the cream was, warm white text, the same coral.
+ * Hairlines and shadows written as rgb() read two channels-only tokens: ink-coloured lines that turn light in the
+ * dark, and shadows that stay black. Images are never filtered.
+ */
+:root {
+  color-scheme: light;
+  --ea-line-rgb: 31 26 23;
+  --ea-shadow-rgb: 31 26 23;
+  /* Round icon controls (carousel arrows): no fill on the light page, a raised surface in the dark */
+  --ea-control-bg: transparent;
+  --ea-control-line: rgb(31 26 23 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-ea-page: #110f0e;
+    --color-ea-paper: #1c1917;
+    --color-ea-ink: #f4efe9;
+    --color-ea-muted: #a8a09a;
+    --color-ea-paper-hover: #282320;
+    --ea-line-rgb: 244 239 233;
+    --ea-shadow-rgb: 0 0 0;
+    --ea-control-bg: #1c1917;
+    --ea-control-line: rgb(244 239 233 / 0.22);
+  }
+}
+
+html {
+  background: var(--color-ea-page);
+  color: var(--color-ea-ink);
+  font-family: var(--font-ea-sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/**
+ * The content column of every page below and beyond the hero: the same centred width and 16 / 24 / 40px gutters as
+ * the hero's own container, so all pages line up with it.
+ */
+@utility page-container {
+  --page-gutter: 16px;
+  width: min(100% - 2 * var(--page-gutter), 1440px);
+  margin-inline: auto;
+
+  @media (width >= 40rem) {
+    --page-gutter: 24px;
+  }
+
+  @media (width >= 64rem) {
+    --page-gutter: 40px;
+  }
+}
+
+/*
+ * The type scale for sections, taken from the Home page's Technical Expertise section: the coral label, the section
+ * heading and its supporting line, plus the body text for content. Every section uses these, so equivalent text
+ * looks the same everywhere (the Hero, page titles and component-specific text such as buttons, form fields and
+ * tags keep their own styles).
+ */
+
+/* Section label: "THE TOOLS BEHIND MY WORK" */
+@utility type-eyebrow {
+  color: var(--color-ea-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Section heading: "Technical Expertise" */
+@utility type-heading {
+  color: var(--color-ea-ink);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 2rem;
+
+  @media (width >= 48rem) {
+    font-size: 1.75rem;
+  }
+}
+
+/* The line under a section heading: "Technologies and tools I use to build…" */
+@utility type-subtitle {
+  color: var(--color-ea-muted);
+  font-size: 15px;
+  line-height: 1.625;
+}
+
+/* Content paragraphs and descriptions: the subtitle's size, a little darker and more open for longer reading */
+@utility type-body {
+  color: color-mix(in srgb, var(--color-ea-ink) 80%, transparent);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* A short, soft entrance for inner pages, using the hero's ease; skipped under reduced motion */
+@utility page-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: page-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

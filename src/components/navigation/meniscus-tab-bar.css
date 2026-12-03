@@ -1,0 +1,101 @@
+/* Meniscus tab bar. These were an inline <style> in the original component; moved here so two
+   instances (desktop and mobile) never duplicate them. */
+.mn-dock {
+  --mn-glow: 232 117 90;
+  --mn-bead: 56px;
+  --mn-rise: 39px;
+  --mn-r: 16px;
+  /* The light palette's colours, as variables so the bar follows the system theme */
+  --mn-plate-hi: #ffffff;
+  --mn-plate-lo: #f1edf6;
+  --mn-rim: #ffffff;
+  --mn-rim-hi: 1;
+  --mn-rim-lo: 0.4;
+  --mn-icon-off: #6b6478;
+  --mn-label: #1a1420;
+  --mn-shadow: rgba(40, 24, 60, 0.18);
+  --mn-cast: rgba(40, 24, 60, 0.28);
+}
+
+/* Dark system theme: a warm charcoal plate with a faint rim; the coral bead is unchanged */
+@media (prefers-color-scheme: dark) {
+  .mn-dock {
+    --mn-plate-hi: #2a2522;
+    --mn-plate-lo: #1d1a18;
+    --mn-rim-hi: 0.16;
+    --mn-rim-lo: 0.04;
+    --mn-icon-off: #a8a09a;
+    --mn-label: #f4efe9;
+    --mn-shadow: rgba(0, 0, 0, 0.5);
+    --mn-cast: rgba(0, 0, 0, 0.6);
+  }
+}
+
+.mn-tab {
+  --mn-t: 0;
+}
+
+/* The bead's centre sits on the liquid edge: the top edge, or the right edge when vertical */
+.mn-horizontal .mn-bead {
+  left: 0;
+  top: 0;
+}
+
+.mn-vertical .mn-bead {
+  left: 100%;
+  top: 0;
+}
+
+.mn-bead {
+  background: linear-gradient(168deg, color-mix(in srgb, rgb(var(--mn-glow)) 76%, #fff), rgb(var(--mn-glow)) 62%);
+  box-shadow:
+    0 0 0 1px rgb(var(--mn-glow) / 0.5),
+    0 0 26px 2px rgb(var(--mn-glow) / 0.32),
+    0 10px 18px -7px rgba(40, 24, 60, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px -3px rgba(26, 16, 34, 0.18);
+}
+
+/* Icons rise into the bead as it passes over them: up when horizontal, right when vertical */
+.mn-icon {
+  will-change: transform;
+}
+
+.mn-horizontal .mn-icon {
+  transform: translate(-50%, -50%) translateY(calc(var(--mn-t) * var(--mn-rise) * -1));
+}
+
+.mn-vertical .mn-icon {
+  transform: translate(-50%, -50%) translateX(calc(var(--mn-t) * var(--mn-rise)));
+}
+
+.mn-label {
+  position: absolute;
+  opacity: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Horizontal: centred under the bead, rising 7px into place (the original layout) */
+.mn-horizontal .mn-label {
+  inset-inline: 0;
+  bottom: 14%;
+  text-align: center;
+  transform: translateY(calc((1 - var(--mn-t)) * 7px));
+}
+
+/* Vertical: set along the bar in the body the icon left, sliding 7px toward the surface */
+.mn-vertical .mn-label {
+  left: 16%;
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translate(calc((1 - var(--mn-t)) * -7px), -50%) rotate(180deg);
+}
+
+.mn-tab[aria-selected="true"] .mn-label,
+.mn-tab[aria-current] .mn-label,
+.mn-dock[data-dragging] .mn-label {
+  opacity: var(--mn-t);
+}

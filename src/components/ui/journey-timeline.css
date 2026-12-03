@@ -1,0 +1,47 @@
+/**
+ * JourneyTimeline's horizontal track. The track is as wide as its milestones need: a header column (title above
+ * the line, period below), then one milestone every --step, alternating above and below the line, then room at the
+ * end so the last one can slide in to the reading position. Each milestone is placed at its index (--i).
+ */
+
+.journey-track {
+  --pad: clamp(1rem, 4vw, 3rem);
+  --start: clamp(15rem, 26vw, 24rem);
+  --item-w: clamp(17rem, 27vw, 25rem);
+  --step: calc(var(--item-w) * 0.9);
+  --end: clamp(4rem, 20vw, 18rem);
+  width: calc(var(--start) + (var(--count) - 1) * var(--step) + var(--item-w) + var(--end));
+}
+
+/* Tablets and small laptops: wider milestones, so the longest description keeps comfortably inside its row */
+@media (40rem <= width < 80rem) {
+  .journey-track {
+    --start: 15rem;
+    --item-w: 22rem;
+  }
+}
+
+@media (width < 40rem) {
+  .journey-track {
+    --pad: 1rem;
+    --start: 58vw;
+    --item-w: 80vw;
+    --step: 48vw;
+    --end: 10vw;
+  }
+}
+
+.journey-item {
+  position: absolute;
+  left: calc(var(--start) + var(--i) * var(--step));
+  width: var(--item-w);
+  height: 50%;
+}
+
+.journey-item[data-side='top'] {
+  top: 0;
+}
+
+.journey-item[data-side='bottom'] {
+  top: 50%;
+}

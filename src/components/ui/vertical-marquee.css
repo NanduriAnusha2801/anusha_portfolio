@@ -1,0 +1,64 @@
+/**
+ * VerticalMarquee: a column whose items scroll on their own, forever. The track holds the item list twice, and
+ * every item carries its own bottom spacing (rather than a gap between items), so the two copies are exactly the
+ * same height: moving the track by 50% lands the second copy exactly where the first began, and the loop restarts
+ * on an identical frame, with no jump and no blank space.
+ */
+
+.vm-window {
+  position: relative;
+  overflow: hidden;
+  height: var(--vm-height, 26rem);
+  /* Items fade in and out at the column's ends instead of being cut off */
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+
+.vm-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: vm-up var(--vm-duration, 30s) linear infinite;
+}
+
+.vm-window[data-direction='down'] .vm-track {
+  animation-name: vm-down;
+}
+
+.vm-item {
+  padding-bottom: var(--vm-gap, 0.75rem);
+}
+
+@keyframes vm-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes vm-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Reduced motion: a still, complete list (the duplicate copy is dropped) */
+@media (prefers-reduced-motion: reduce) {
+  .vm-window {
+    height: auto;
+    mask-image: none;
+  }
+
+  .vm-window .vm-track,
+  .vm-window[data-direction] .vm-track {
+    animation: none;
+  }
+
+  .vm-copy {
+    display: none;
+  }
+}

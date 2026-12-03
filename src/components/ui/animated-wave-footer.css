@@ -1,0 +1,40 @@
+/**
+ * Animated Wave Footer: the wave track holds the same 1800px drawing twice, so sliding it left by half (one
+ * drawing) lands on an identical frame and the loop never jumps or shows a gap. Slow and linear, so it reads as a
+ * gentle drift; still under reduced motion.
+ */
+
+/*
+ * The background fades warm white to soft cream; after a page that ends on a warm white section it runs the other
+ * way, so the footer never continues the colour above it (pages mark their last tone with data-page-end).
+ */
+.awf-root {
+  background-image: linear-gradient(to bottom, var(--color-ea-page), var(--color-ea-paper));
+}
+
+body:has([data-page-end='white']) .awf-root {
+  background-image: linear-gradient(to bottom, var(--color-ea-paper), var(--color-ea-page));
+}
+
+@keyframes wave {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.awf-track {
+  display: flex;
+  width: 3600px;
+  height: 100%;
+  animation: wave 60s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awf-track {
+    animation: none;
+  }
+}

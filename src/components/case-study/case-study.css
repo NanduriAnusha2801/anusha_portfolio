@@ -1,0 +1,119 @@
+/**
+ * Case study connectors: dotted coral lines whose dots drift along the direction of flow (a repeating radial
+ * gradient, its position sliding one period at a time so the loop is seamless). Still under reduced motion.
+ */
+
+.cs-flow-x,
+.cs-flow-y {
+  --cs-dot: color-mix(in srgb, var(--color-ea-accent) 75%, transparent);
+}
+
+.cs-flow-x {
+  height: 4px;
+  background: radial-gradient(circle, var(--cs-dot) 1.4px, transparent 1.9px) 0 50% / 10px 4px repeat-x;
+  animation: cs-drift-x 0.9s linear infinite;
+}
+
+.cs-flow-y {
+  width: 4px;
+  background: radial-gradient(circle, var(--cs-dot) 1.4px, transparent 1.9px) 50% 0 / 4px 10px repeat-y;
+  animation: cs-drift-y 0.9s linear infinite;
+}
+
+@keyframes cs-drift-x {
+  to {
+    background-position-x: 10px;
+  }
+}
+
+@keyframes cs-drift-y {
+  to {
+    background-position-y: 10px;
+  }
+}
+
+/* A flow that runs right to left */
+.cs-flow-x[data-reverse] {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-flow-x,
+  .cs-flow-y {
+    animation: none;
+  }
+}
+
+/* ---- the screenshot carousel, in the site's type and palette ---------------- */
+
+.cs-carousel .fp-card img {
+  background: var(--color-ea-page);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgb(var(--ea-line-rgb) / 0.08),
+    0 18px 40px -18px rgb(var(--ea-shadow-rgb) / 0.28);
+}
+
+.cs-carousel .fp-meta {
+  padding-inline: 0;
+}
+
+.cs-carousel .fp-bar {
+  margin-inline: 0;
+}
+
+.cs-carousel .fp-bar > i {
+  background: var(--color-ea-accent);
+}
+
+.cs-carousel .fp-title {
+  font-family: inherit;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cs-carousel .fp-sub {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cs-carousel .fp-count {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-carousel .fp-count b {
+  color: var(--color-ea-accent);
+  font-weight: 700;
+}
+
+/* The arrows: the theme's control surface and line, so they read on the light page and the dark one alike */
+.cs-carousel .fp-btn {
+  background: var(--ea-control-bg);
+  border-color: var(--ea-control-line);
+}
+
+.cs-carousel .fp-btn:hover {
+  background: var(--color-ea-ink);
+  border-color: var(--color-ea-ink);
+  color: var(--color-ea-page);
+}
+
+.cs-carousel .fp-btn:active {
+  transform: scale(0.94);
+}
+
+.cs-carousel .fp-btn:focus-visible,
+.cs-carousel.fp-root:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 2px;
+}
+
+.cs-carousel.fp-root:focus-visible {
+  box-shadow: none;
+}

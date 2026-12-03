@@ -1,0 +1,23 @@
+/**
+ * What I Do's horizontal track (desktop): one chapter card per stage width, with a gap between, padded to the page
+ * gutter at both ends. The stage is the visible width beside the side nav.
+ */
+
+.wid-track {
+  --stage: calc(100vw - var(--spacing-side-nav));
+  --gutter: 40px;
+  --card-w: calc(var(--stage) * 0.8);
+  --gap: calc(var(--stage) * 0.1);
+  display: flex;
+  width: max-content;
+  gap: var(--gap);
+  padding-inline: var(--gutter);
+}
+
+.wid-card {
+  display: grid;
+  width: var(--card-w);
+  height: min(76svh, 44rem);
+  grid-template-columns: 46fr 54fr;
+  column-gap: 5%;
+}
