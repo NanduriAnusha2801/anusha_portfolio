@@ -1,0 +1,6 @@
+# Netlify's secrets scan flags any environment variable whose value appears in the build output. CONTACT_TO_EMAIL is
+# the inbox the contact form delivers to, and that address is also the public contact email shown in the footer and
+# the Get in Touch section (src/data/site.tsx), so the match is expected and not a leak. Every other variable,
+# RESEND_API_KEY included, is still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "CONTACT_TO_EMAIL"
